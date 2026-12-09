@@ -9,14 +9,11 @@ import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.doubleangels.nextdnsmanagement.adaptors.PermissionsAdapter;
-import com.doubleangels.nextdnsmanagement.sentry.SentryInitializer;
-import com.doubleangels.nextdnsmanagement.sentry.SentryManager;
 import com.doubleangels.nextdnsmanagement.utils.InsetsHelper;
 
 import java.util.ArrayList;
@@ -29,33 +26,16 @@ import java.util.Locale;
 @RequiresApi(api = Build.VERSION_CODES.TIRAMISU)
 public class PermissionActivity extends BaseActivity {
 
-    private static final String POST_NOTIFICATIONS = android.Manifest.permission.POST_NOTIFICATIONS;
-
-    private SentryManager sentryManager;
-    private PermissionsAdapter permissionsAdapter;
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_permission);
         setupInsets();
 
-        sentryManager = new SentryManager(this);
-        try {
-            if (sentryManager.isEnabled()) {
-                SentryInitializer.initialize(this);
-            }
-            if (needsNotificationPermission()) {
-                requestNotificationPermission();
-            }
-        } catch (Exception e) {
-            sentryManager.captureException(e);
-        }
-
         RecyclerView recyclerView = findViewById(R.id.permissionRecyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        permissionsAdapter = new PermissionsAdapter(getPermissionsList(sentryManager));
-        recyclerView.setAdapter(permissionsAdapter);
+        List<PermissionInfo> permissions = getPermissionsList();
+        recyclerView.setAdapter(new PermissionsAdapter(permissions));
     }
 
     @Override
@@ -63,10 +43,6 @@ public class PermissionActivity extends BaseActivity {
         RecyclerView recyclerView = findViewById(R.id.permissionRecyclerView);
         if (recyclerView != null) {
             recyclerView.setAdapter(null);
-        }
-        permissionsAdapter = null;
-        if (sentryManager != null) {
-            sentryManager = null;
         }
         super.onDestroy();
     }
@@ -81,41 +57,13 @@ public class PermissionActivity extends BaseActivity {
         super.attachBaseContext(localizedContext);
     }
 
-    @Override
-    public void onRequestPermissionsResult(int requestCode,
-            @NonNull String[] permissions,
-            @NonNull int[] grantResults) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (requestCode == 100) {
-            refreshPermissionsList();
-        }
-    }
-
     private void setupInsets() {
         View root = findViewById(R.id.root);
         InsetsHelper.installOnRoot(root);
         InsetsHelper.applySystemBarPadding(root);
     }
 
-    private boolean needsNotificationPermission() {
-        return checkSelfPermission(POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED;
-    }
-
-    private void requestNotificationPermission() {
-        requestPermissions(new String[] { POST_NOTIFICATIONS }, 100);
-    }
-
-    private void refreshPermissionsList() {
-        try {
-            if (permissionsAdapter != null) {
-                permissionsAdapter.updatePermissions(getPermissionsList(sentryManager));
-            }
-        } catch (Exception e) {
-            sentryManager.captureException(e);
-        }
-    }
-
-    private List<PermissionInfo> getPermissionsList(SentryManager sentryManager) {
+    private List<PermissionInfo> getPermissionsList() {
         List<PermissionInfo> permissions = new ArrayList<>();
         try {
             PackageInfo packageInfo = getPackageManager().getPackageInfo(
@@ -131,8 +79,7 @@ public class PermissionActivity extends BaseActivity {
                     }
                 }
             }
-        } catch (PackageManager.NameNotFoundException e) {
-            sentryManager.captureException(e);
+        } catch (PackageManager.NameNotFoundException ignored) {
         }
         return permissions;
     }

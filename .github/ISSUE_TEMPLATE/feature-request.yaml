@@ -14,16 +14,6 @@ body:
       options:
         - "Yes"
         - "No"
-  - type: dropdown
-    id: build-flavor
-    attributes:
-      label: Build Flavor Preference
-      description: Which build(s) should this feature be available in?
-      options:
-        - GMS (Google Play)
-        - FOSS (F-Droid/GitHub)
-        - Both
-        - Not sure
   - type: textarea
     id: feature-description
     attributes:

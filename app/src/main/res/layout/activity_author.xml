@@ -48,38 +48,36 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/authorNameTextView" />
 
+    <TextView
+        android:id="@+id/forkNoticeTextView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center"
+        android:text="@string/fork_notice"
+        android:textColor="?android:attr/textColorPrimary"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/authorRealNameTextView" />
+
     <ImageView
         android:id="@+id/githubImageView"
         android:layout_width="50dp"
         android:layout_height="50dp"
-        android:layout_marginTop="30dp"
+        android:layout_marginTop="20dp"
         android:contentDescription="@string/generic_content_description"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/authorRealNameTextView"
+        app:layout_constraintTop_toBottomOf="@+id/forkNoticeTextView"
         app:srcCompat="@drawable/github" />
-
-
-    <ImageView
-        android:id="@+id/emailImageView"
-        android:layout_width="50dp"
-        android:layout_height="50dp"
-        android:layout_marginTop="14dp"
-        android:contentDescription="@string/generic_content_description"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.498"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/githubImageView"
-        app:layout_constraintVertical_bias="0.006"
-        app:srcCompat="@drawable/email" />
 
     <TextView
         android:id="@+id/disclaimerTextView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="30dp"
+        android:layout_marginTop="20dp"
         android:contentDescription="@string/generic_content_description"
         android:gravity="center"
         android:text="@string/disclaimer"
@@ -89,7 +87,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/emailImageView"
+        app:layout_constraintTop_toBottomOf="@+id/githubImageView"
         app:layout_constraintVertical_bias="0.0" />
 
 

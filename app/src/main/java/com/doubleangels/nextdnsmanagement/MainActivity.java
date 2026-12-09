@@ -43,8 +43,6 @@ import androidx.webkit.WebViewFeature;
 
 import com.doubleangels.nextdnsmanagement.biometriclock.BiometricLock;
 import com.doubleangels.nextdnsmanagement.protocol.VisualIndicator;
-import com.doubleangels.nextdnsmanagement.sentry.SentryInitializer;
-import com.doubleangels.nextdnsmanagement.sentry.SentryManager;
 import com.doubleangels.nextdnsmanagement.utils.ExternalLinkHandler;
 import com.doubleangels.nextdnsmanagement.utils.InsetsHelper;
 import com.doubleangels.nextdnsmanagement.sharedpreferences.SharedPreferencesManager;
@@ -88,8 +86,6 @@ public class MainActivity extends BaseActivity {
     // Blur overlay view to hide content during biometric authentication
     private View blurOverlay;
     private View webViewErrorView;
-    // SentryManager instance for error logging
-    private SentryManager sentryManager;
 
     /**
      * Saves the current state of the activity, including the WebView state and dark
@@ -107,14 +103,12 @@ public class MainActivity extends BaseActivity {
             // in its saved bundle.
             outState.putBoolean("darkModeEnabled", darkModeEnabled);
         } catch (Exception e) {
-            SentryManager.captureStaticException(e);
         }
     }
 
     /**
      * Called when the activity is created.
-     * Initializes Sentry, messaging, UI components, language, dark mode, visual
-     * indicator,
+     * Initializes UI components, language, dark mode, visual indicator,
      * swipe-to-refresh, and the WebView.
      *
      * @param savedInstanceState Bundle containing the activity's previously saved
@@ -139,8 +133,6 @@ public class MainActivity extends BaseActivity {
         blurOverlay = findViewById(R.id.blurOverlay);
         webViewErrorView = findViewById(R.id.webViewErrorView);
 
-        sentryManager = new SentryManager(this);
-
         AppStartupHelper.initializePreferencesAsync(this, splashScreen, this::finishStartup);
     }
 
@@ -152,39 +144,26 @@ public class MainActivity extends BaseActivity {
         lastAuthenticatedTime = SharedPreferencesManager.getLong(LAST_AUTH_TIME_KEY, 0);
 
         try {
-            if (sentryManager.isEnabled()) {
-                SentryInitializer.initialize(this);
-            }
-        } catch (Exception e) {
-            sentryManager.captureException(e);
-        }
-
-        try {
             setupInsetsForActivity();
             setupToolbarForActivity();
             setupPredictiveBackForActivity();
-        } catch (Exception e) {
-            sentryManager.captureException(e);
+        } catch (Exception ignored) {
         }
         try {
             setupLanguageForActivity();
-        } catch (Exception e) {
-            sentryManager.captureException(e);
+        } catch (Exception ignored) {
         }
         try {
-            setupDarkModeForActivity(sentryManager, SharedPreferencesManager.getString("dark_mode", "match"));
-        } catch (Exception e) {
-            sentryManager.captureException(e);
+            setupDarkModeForActivity(SharedPreferencesManager.getString("dark_mode", "match"));
+        } catch (Exception ignored) {
         }
         try {
-            setupVisualIndicatorForActivity(sentryManager, this);
-        } catch (Exception e) {
-            sentryManager.captureException(e);
+            setupVisualIndicatorForActivity(this);
+        } catch (Exception ignored) {
         }
         try {
             setupSwipeToRefreshForActivity();
-        } catch (Exception e) {
-            sentryManager.captureException(e);
+        } catch (Exception ignored) {
         }
         SwipeRefreshLayout refreshLayout = findViewById(R.id.swipeRefreshLayout);
         if (refreshLayout != null) {
@@ -192,8 +171,7 @@ public class MainActivity extends BaseActivity {
                 if (!isFinishing()) {
                     try {
                         setupWebViewForActivity(getString(R.string.main_url));
-                    } catch (Exception e) {
-                        sentryManager.captureException(e);
+                    } catch (Exception ignored) {
                     }
                 }
             });
@@ -268,10 +246,7 @@ public class MainActivity extends BaseActivity {
                 blurOverlay.clearAnimation();
                 blurOverlay = null;
             }
-            // Clear sentry manager reference
-            sentryManager = null;
-        } catch (Exception e) {
-            SentryManager.captureStaticException(e);
+        } catch (Exception ignored) {
         }
     }
 
@@ -288,8 +263,7 @@ public class MainActivity extends BaseActivity {
         }
         try {
             CookieManager.getInstance().flush();
-        } catch (Exception e) {
-            SentryManager.captureStaticException(e);
+        } catch (Exception ignored) {
         }
     }
 
@@ -322,17 +296,10 @@ public class MainActivity extends BaseActivity {
         } else if (!isWebViewInitialized) {
             try {
                 setupWebViewForActivity(getString(R.string.main_url));
-            } catch (Exception e) {
-                if (sentryManager != null) {
-                    sentryManager.captureException(e);
-                } else {
-                    SentryManager.captureStaticException(e);
-                }
+            } catch (Exception ignored) {
             }
         }
-        if (sentryManager != null) {
-            setupDarkModeForActivity(sentryManager, SharedPreferencesManager.getString("dark_mode", "match"));
-        }
+        setupDarkModeForActivity(SharedPreferencesManager.getString("dark_mode", "match"));
         maybeShowBiometricPrompt();
     }
 
@@ -392,12 +359,11 @@ public class MainActivity extends BaseActivity {
 
     /**
      * Sets up dark mode based on user preference.
-     * Configures the AppCompatDelegate accordingly and logs the setting.
+     * Configures the AppCompatDelegate accordingly.
      *
-     * @param sentryManager SentryManager instance for logging.
      * @param darkMode      Dark mode setting ("match", "on", "disabled", "off").
      */
-    private void setupDarkModeForActivity(SentryManager sentryManager, String darkMode) {
+    private void setupDarkModeForActivity(String darkMode) {
         switch (darkMode) {
             case "match":
                 AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
@@ -431,14 +397,12 @@ public class MainActivity extends BaseActivity {
      * Initializes a visual indicator (e.g., a network or loading indicator) using
      * the VisualIndicator class.
      *
-     * @param sentryManager  SentryManager instance for logging.
      * @param lifecycleOwner LifecycleOwner to manage the indicator's lifecycle.
      */
-    private void setupVisualIndicatorForActivity(SentryManager sentryManager, LifecycleOwner lifecycleOwner) {
+    private void setupVisualIndicatorForActivity(LifecycleOwner lifecycleOwner) {
         try {
             new VisualIndicator(this).initialize(this, lifecycleOwner, this);
-        } catch (Exception e) {
-            sentryManager.captureException(e);
+        } catch (Exception ignored) {
         }
     }
 
@@ -505,8 +469,7 @@ public class MainActivity extends BaseActivity {
                         CookieManager.getInstance().setAcceptCookie(true);
                         CookieManager.getInstance().acceptCookie();
                         view.evaluateJavascript(WebViewInteractionScript.PAGE_FINISHED_SCRIPT, null);
-                    } catch (Exception e) {
-                        SentryManager.captureStaticException(e);
+                    } catch (Exception ignored) {
                     }
                 }
 
@@ -514,10 +477,6 @@ public class MainActivity extends BaseActivity {
                 public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
                     if (request.isForMainFrame()) {
                         showWebViewError();
-                        if (sentryManager != null) {
-                            sentryManager.captureMessage(
-                                    "WebView error: " + error.getDescription() + " url=" + request.getUrl());
-                        }
                     }
                 }
 
@@ -526,20 +485,11 @@ public class MainActivity extends BaseActivity {
                         WebResourceResponse errorResponse) {
                     if (request.isForMainFrame()) {
                         showWebViewError();
-                        if (sentryManager != null) {
-                            sentryManager.captureMessage(
-                                    "WebView HTTP error: " + errorResponse.getStatusCode()
-                                            + " url=" + request.getUrl());
-                        }
                     }
                 }
 
                 @Override
                 public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
-                    if (sentryManager != null) {
-                        sentryManager.captureMessage(
-                                "WebView render process gone, didCrash=" + detail.didCrash());
-                    }
                     teardownWebViewForRecovery();
                     setupWebViewForActivity(getString(R.string.main_url));
                     return true;
@@ -575,8 +525,7 @@ public class MainActivity extends BaseActivity {
             hideWebViewError();
             loadWebViewUrl(webView, url);
             isWebViewInitialized = true;
-        } catch (Exception e) {
-            SentryManager.captureStaticException(e);
+        } catch (Exception ignored) {
         }
     }
 
@@ -626,8 +575,7 @@ public class MainActivity extends BaseActivity {
                     throw new Exception("DownloadManager is null");
                 }
                 Toast.makeText(getApplicationContext(), R.string.download_started, Toast.LENGTH_LONG).show();
-            } catch (Exception e) {
-                SentryManager.captureStaticException(e);
+            } catch (Exception ignored) {
                 Toast.makeText(MainActivity.this, R.string.download_failed, Toast.LENGTH_SHORT).show();
             }
         });
@@ -878,8 +826,7 @@ public class MainActivity extends BaseActivity {
             webView.setWebChromeClient(new WebChromeClient());
             webView.setDownloadListener(null);
             webView.destroy();
-        } catch (Exception e) {
-            SentryManager.captureStaticException(e);
+        } catch (Exception ignored) {
         } finally {
             webView = null;
         }

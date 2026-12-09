@@ -12,7 +12,6 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.doubleangels.nextdnsmanagement.R;
-import com.doubleangels.nextdnsmanagement.sentry.SentryManager;
 
 import java.util.List;
 
@@ -91,8 +90,7 @@ public class PermissionsAdapter extends RecyclerView.Adapter<PermissionsAdapter.
                 try {
                     isGranted = holder.itemView.getContext()
                             .checkSelfPermission(permissionInfo.name) == PackageManager.PERMISSION_GRANTED;
-                } catch (Exception e) {
-                    SentryManager.captureStaticException(e);
+                } catch (Exception ignored) {
                     isGranted = false;
                 }
         }
@@ -103,8 +101,7 @@ public class PermissionsAdapter extends RecyclerView.Adapter<PermissionsAdapter.
         try {
             CharSequence label = permissionInfo.loadLabel(holder.itemView.getContext().getPackageManager());
             permissionLabel = label.toString().toUpperCase();
-        } catch (Exception e) {
-            SentryManager.captureStaticException(e);
+        } catch (Exception ignored) {
             permissionLabel = permissionInfo.name.toUpperCase();
         }
         holder.permissionName.setText(permissionLabel);
@@ -126,8 +123,7 @@ public class PermissionsAdapter extends RecyclerView.Adapter<PermissionsAdapter.
                     displayText += isGranted ? " (GRANTED)" : " (NOT GRANTED)";
                 }
             }
-        } catch (Exception e) {
-            SentryManager.captureStaticException(e);
+        } catch (Exception ignored) {
             displayText = isRuntimePermission
                     ? (isGranted ? "(GRANTED)" : "(NOT GRANTED)")
                     : "(DECLARED)";

@@ -28,7 +28,6 @@
     <string name="disclaimer_title">免责声明</string>
     <string name="donation">捐款</string>
     <string name="donation_name">如果您喜欢这个应用并希望捐赠，您可以在这里捐赠。请注意，这完全是可选的。感谢您的支持！</string>
-    <string name="sentry">着色</string>
     <string name="feedback">如果您愿意，请填写一份简短的调查问卷，以帮助我改进应用程序。</string>
     <string name="feedback_title">反馈</string>
     <string name="generic_content_description">这是一个通用的内容描述。</string>
@@ -55,9 +54,6 @@
     <string name="refresh_title">刷新</string>
     <string name="redact">Redact</string>
     <string name="redact_summary">了解 Redact - 在分享前移除照片和视频中隐藏的 EXIF 元数据。</string>
-    <string name="sentry_enable_instructions">启用 Sentry</string>
-    <string name="sentry_info">了解更多</string>
-    <string name="sentry_info_instructions">点击了解更多关于Sentry的信息。</string>
     <string name="settings">设置</string>
     <string name="settings_activity_title">设置</string>
     <string name="tally_issues">如果您没有 GitHub 账户，您可以在此报告问题。</string>
@@ -67,8 +63,6 @@
     <string name="unlock_title">解锁</string>
     <string name="user_agreement">用户协议</string>
     <string name="version">版本</string>
-    <string name="whitelist_domains">如果您启用了 Sentry，请在您的NextDNS 配置中将这些域名加入白名单。</string>
-    <string name="whitelist_instructions">请考虑加入 Sentry 错误跟踪。这不会收集任何个人信息，并且有助于我使应用程序变得更好。</string>
     <string-array name="dark_mode_entries">
         <item>跟随系统</item>
         <item>开启</item>

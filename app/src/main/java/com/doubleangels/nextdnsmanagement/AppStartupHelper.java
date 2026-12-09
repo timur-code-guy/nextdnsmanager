@@ -4,7 +4,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.splashscreen.SplashScreen;
 
 import com.doubleangels.nextdnsmanagement.sharedpreferences.SharedPreferencesManager;
-import com.doubleangels.nextdnsmanagement.sentry.SentryManager;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 
@@ -32,8 +31,7 @@ public final class AppStartupHelper {
         new Thread(() -> {
             try {
                 SharedPreferencesManager.init(activity.getApplicationContext());
-            } catch (Exception e) {
-                SentryManager.captureStaticException(e);
+            } catch (Exception ignored) {
             }
             activity.runOnUiThread(() -> {
                 preferencesReady.set(true);

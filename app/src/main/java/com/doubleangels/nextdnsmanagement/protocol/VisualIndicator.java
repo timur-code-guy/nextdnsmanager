@@ -18,7 +18,6 @@ import androidx.lifecycle.LifecycleOwner;
 
 import com.doubleangels.nextdnsmanagement.R;
 import com.doubleangels.nextdnsmanagement.network.HttpClients;
-import com.doubleangels.nextdnsmanagement.sentry.SentryManager;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
@@ -37,7 +36,6 @@ import okhttp3.Response;
  */
 public class VisualIndicator {
 
-    private final SentryManager sentryManager;
     private final OkHttpClient httpClient;
 
     private ConnectivityManager connectivityManager;
@@ -48,7 +46,6 @@ public class VisualIndicator {
     private static final long DNS_CHECK_DEBOUNCE_MS = 300L;
 
     public VisualIndicator(Context context) {
-        this.sentryManager = new SentryManager(context);
         this.httpClient = HttpClients.getDnsCheckClient();
     }
 
@@ -56,7 +53,6 @@ public class VisualIndicator {
         try {
             connectivityManager = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
             if (connectivityManager == null) {
-                sentryManager.captureMessage("ConnectivityManager is null.");
                 return;
             }
 
@@ -64,7 +60,6 @@ public class VisualIndicator {
 
             Network network = connectivityManager.getActiveNetwork();
             if (network == null) {
-                sentryManager.captureMessage("No active network found.");
                 update(null, activity, context);
             } else {
                 LinkProperties linkProperties = connectivityManager.getLinkProperties(network);
@@ -101,8 +96,7 @@ public class VisualIndicator {
 
             connectivityManager.registerNetworkCallback(networkRequest, networkCallback);
             lifecycleOwner.getLifecycle().addObserver(new NetworkConnectivityObserver());
-        } catch (Exception e) {
-            sentryManager.captureException(e);
+        } catch (Exception ignored) {
         }
     }
 
@@ -122,8 +116,7 @@ public class VisualIndicator {
                     connectivityManager.unregisterNetworkCallback(networkCallback);
                     networkCallback = null;
                 }
-            } catch (Exception e) {
-                sentryManager.captureException(e);
+            } catch (Exception ignored) {
             } finally {
                 networkCallback = null;
             }
@@ -155,8 +148,7 @@ public class VisualIndicator {
 
                 setConnectionStatus(connectionStatus, statusDrawable, statusColor, context);
                 checkInheritedDNS(context, activity);
-            } catch (Exception e) {
-                sentryManager.captureException(e);
+            } catch (Exception ignored) {
             }
         });
     }
@@ -196,12 +188,10 @@ public class VisualIndicator {
             public void onResponse(@NonNull Call call, @NonNull Response response) {
                 try {
                     if (!response.isSuccessful()) {
-                        sentryManager.captureMessage("Response was not successful.");
                         response.close();
                         return;
                     }
                     if (response.body() == null) {
-                        sentryManager.captureMessage("Response body is null.");
                         response.close();
                         return;
                     }
@@ -239,8 +229,7 @@ public class VisualIndicator {
                         }
                     });
                     response.close();
-                } catch (Exception e) {
-                    catchNetworkErrors(e);
+                } catch (Exception ignored) {
                 } finally {
                     if (activeDnsCheckCall == call) {
                         activeDnsCheckCall = null;
@@ -250,7 +239,6 @@ public class VisualIndicator {
 
             @Override
             public void onFailure(@NonNull Call call, @NonNull IOException e) {
-                catchNetworkErrors(e);
                 if (activeDnsCheckCall == call) {
                     activeDnsCheckCall = null;
                 }
@@ -280,10 +268,4 @@ public class VisualIndicator {
         });
     }
 
-    private void catchNetworkErrors(@NonNull Exception e) {
-        if (SentryManager.isIgnored(e)) {
-            return;
-        }
-        sentryManager.captureException(e);
-    }
 }

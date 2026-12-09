@@ -13,8 +13,6 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
-import com.doubleangels.nextdnsmanagement.sentry.SentryInitializer;
-import com.doubleangels.nextdnsmanagement.sentry.SentryManager;
 import com.doubleangels.nextdnsmanagement.utils.ExternalLinkHandler;
 import com.doubleangels.nextdnsmanagement.utils.InsetsHelper;
 import com.doubleangels.nextdnsmanagement.webview.WebViewInteractionScript;
@@ -27,7 +25,6 @@ import java.util.Locale;
  */
 public class PingActivity extends BaseActivity {
 
-    public SentryManager sentryManager;
     public WebView webView;
     public WebView webView2;
     private boolean webView2Initialized;
@@ -42,18 +39,9 @@ public class PingActivity extends BaseActivity {
                 android.view.WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED,
                 android.view.WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED);
 
-        sentryManager = new SentryManager(this);
-        try {
-            if (sentryManager.isEnabled()) {
-                SentryInitializer.initialize(this);
-            }
-        } catch (Exception e) {
-            sentryManager.captureException(e);
-        }
         try {
             setupWebViewsForActivity(getString(R.string.ping_url), getString(R.string.test_url));
-        } catch (Exception e) {
-            sentryManager.captureException(e);
+        } catch (Exception ignored) {
         }
     }
 
@@ -91,9 +79,7 @@ public class PingActivity extends BaseActivity {
             webView = null;
             destroyWebView(webView2);
             webView2 = null;
-            sentryManager = null;
-        } catch (Exception e) {
-            SentryManager.captureStaticException(e);
+        } catch (Exception ignored) {
         }
     }
 
@@ -127,8 +113,7 @@ public class PingActivity extends BaseActivity {
                     setupWebView(webView2, url2, null);
                 }
             });
-        } catch (Exception e) {
-            sentryManager.captureException(e);
+        } catch (Exception ignored) {
         }
     }
 

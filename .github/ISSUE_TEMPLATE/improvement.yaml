@@ -19,16 +19,6 @@ body:
     attributes:
       label: Feature Being Improved
       description: Which existing feature or area of the app would this improvement affect?
-  - type: dropdown
-    id: build-flavor
-    attributes:
-      label: Build Flavor Preference
-      description: Which build(s) should this improvement be available in?
-      options:
-        - GMS (Google Play)
-        - FOSS (F-Droid/GitHub)
-        - Both
-        - Not sure
   - type: textarea
     id: feature-description
     attributes:

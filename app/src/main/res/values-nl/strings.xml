@@ -28,7 +28,6 @@
     <string name="disclaimer_title">Vrijwaring</string>
     <string name="donation">Doneer</string>
     <string name="donation_name">Als u deze app leuk vindt en wilt doneren, kunt u dit hier doen. Let op, dit is volledig optioneel. Bedankt voor uw steun!</string>
-    <string name="sentry">Sentry</string>
     <string name="feedback">Als je wilt, vul dan een korte enquête in om me te helpen de app te verbeteren.</string>
     <string name="feedback_title">Feedback</string>
     <string name="generic_content_description">Dit is een algemene inhoudsbeschrijving.</string>
@@ -55,9 +54,6 @@
     <string name="refresh_title">Vernieuwen</string>
     <string name="redact">Redact</string>
     <string name="redact_summary">Bekijk Redact - verwijder verborgen EXIF-metadata uit foto\'s en video\'s voordat je ze deelt.</string>
-    <string name="sentry_enable_instructions">Sentry Inschakelen</string>
-    <string name="sentry_info">Meer Informatie</string>
-    <string name="sentry_info_instructions">Tik voor meer informatie over Sentry.</string>
     <string name="settings">Instellingen</string>
     <string name="settings_activity_title">Instellingen</string>
     <string name="tally_issues">Als je geen GitHub-account hebt, kun je hier een probleem melden.</string>
@@ -67,8 +63,6 @@
     <string name="unlock_title">Ontgrendel</string>
     <string name="user_agreement">Gebruikersovereenkomst</string>
     <string name="version">Versie</string>
-    <string name="whitelist_domains">Als u Sentry inschakelt, kunt u deze domeinen in uw NextDNS configuratie op de whitelist zetten.</string>
-    <string name="whitelist_instructions">Overweeg een opting in to Sentry error tracking. Dit verzamelt geen persoonlijke informatie en helpt mij de app beter te maken.</string>
     <string-array name="dark_mode_entries">
         <item>Systeem volgen</item>
         <item>Aan</item>

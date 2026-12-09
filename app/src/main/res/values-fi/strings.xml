@@ -28,7 +28,6 @@
     <string name="disclaimer_title">Vastuuvapauslauseke</string>
     <string name="donation">Lahjoita</string>
     <string name="donation_name">Jos pidät tästä sovelluksesta ja haluat lahjoittaa, voit tehdä sen tässä. Huomaa, että tämä on täysin valinnainen. Kiitos tuestasi!</string>
-    <string name="sentry">Paikka</string>
     <string name="feedback">Jos haluat, täytä nopea kysely auttaaksesi minua parantamaan sovellusta.</string>
     <string name="feedback_title">Palaute</string>
     <string name="generic_content_description">Tämä on yleinen sisällönkuvaus.</string>
@@ -55,9 +54,6 @@
     <string name="refresh_title">Päivitä</string>
     <string name="redact">Redact</string>
     <string name="redact_summary">Tutustu Redactiin - poista piilotetut EXIF-metatiedot kuvista ja videoista ennen jakamista.</string>
-    <string name="sentry_enable_instructions">Ota Käyttöön Sentry</string>
-    <string name="sentry_info">Lue Lisää</string>
-    <string name="sentry_info_instructions">Napauta saadaksesi lisätietoja Sentrystä.</string>
     <string name="settings">Asetukset</string>
     <string name="settings_activity_title">Asetukset</string>
     <string name="tally_issues">Jos sinulla ei ole GitHub-tiliä, voit raportoida ongelman täältä.</string>
@@ -67,8 +63,6 @@
     <string name="unlock_title">Avaa</string>
     <string name="user_agreement">Käyttäjäsopimus</string>
     <string name="version">Versio</string>
-    <string name="whitelist_domains">Jos otat Sentryn käyttöön, ole hyvä ja salli nämä verkkotunnukset NextDNS-asetuksessasi.</string>
-    <string name="whitelist_instructions">Harkitse valintaa Sentry-virheiden seurantaan. Tämä ei kerää henkilökohtaisia tietoja ja auttaa minua tekemään sovelluksesta paremman.</string>
     <string-array name="dark_mode_entries">
         <item>Seuraa järjestelmää</item>
         <item>Päällä</item>

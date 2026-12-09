@@ -1,2 +1,0 @@
-NextDNS Manager：NextDNS設定を簡単に管理するAndroidアプリ.
-

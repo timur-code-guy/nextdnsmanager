@@ -2,12 +2,9 @@ package com.doubleangels.nextdnsmanagement.sharedpreferences;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.util.Log;
 
 import androidx.security.crypto.EncryptedSharedPreferences;
 import androidx.security.crypto.MasterKey;
-
-import com.doubleangels.nextdnsmanagement.sentry.SentryManager;
 
 import java.io.File;
 
@@ -15,7 +12,6 @@ import java.io.File;
  * A thread-safe utility class for managing encrypted SharedPreferences.
  * This class provides convenient static methods for reading and writing
  * preference values with encryption at rest.
- * All errors are captured using SentryManager.
  */
 public class SharedPreferencesManager {
 
@@ -36,9 +32,6 @@ public class SharedPreferencesManager {
     private static Context appContext;
 
     private static volatile boolean usingEncryptedStorage = false;
-
-    // Tag for logging.
-    private static final String TAG = "SharedPreferencesManager";
 
     /**
      * Private constructor to prevent instantiation.
@@ -91,16 +84,12 @@ public class SharedPreferencesManager {
                     migrateUnencryptedPreferences(context);
                 }
             } catch (Exception e) {
-                handleEncryptionFailure(e);
+                handleEncryptionFailure();
             }
         }
     }
 
-    private static void handleEncryptionFailure(Exception e) {
-        Log.e(TAG, "Failed to initialize encrypted SharedPreferences; using plaintext fallback", e);
-        SentryManager.captureStaticException(
-                e instanceof Exception ? (Exception) e : new Exception(e));
-
+    private static void handleEncryptionFailure() {
         sharedPreferences = appContext.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
         usingEncryptedStorage = false;
 
@@ -161,26 +150,15 @@ public class SharedPreferencesManager {
 
             // Delete unencrypted preferences file after successful migration.
             if (hasData) {
-                try {
-                    boolean deleted = unencryptedFile.delete();
-                    if (deleted) {
-                        Log.d(TAG, "Successfully migrated and deleted unencrypted preferences");
-                    } else {
-                        Log.w(TAG, "Migration completed but failed to delete unencrypted file");
-                    }
-                } catch (Exception e) {
-                    Log.w(TAG, "Failed to delete unencrypted preferences file", e);
-                }
+                unencryptedFile.delete();
             }
-        } catch (Exception e) {
-            Log.e(TAG, "Error during preference migration; will retry on next launch", e);
-            SentryManager.captureStaticException(e);
+        } catch (Exception ignored) {
         }
     }
 
     /**
      * Saves a String value into the SharedPreferences asynchronously.
-     * If an error occurs, it is captured via SentryManager.
+     * If an error occurs, the write is ignored.
      *
      * @param key   The preference key under which the value is stored.
      * @param value The string value to store.
@@ -189,8 +167,7 @@ public class SharedPreferencesManager {
         checkInitialization();
         try {
             sharedPreferences.edit().putString(key, value).apply();
-        } catch (Exception e) {
-            SentryManager.captureStaticException(e);
+        } catch (Exception ignored) {
         }
     }
 
@@ -208,14 +185,13 @@ public class SharedPreferencesManager {
         try {
             return sharedPreferences.getString(key, defaultValue);
         } catch (Exception e) {
-            SentryManager.captureStaticException(e);
             return defaultValue;
         }
     }
 
     /**
      * Saves a boolean value into the SharedPreferences asynchronously.
-     * If an error occurs, it is captured via SentryManager.
+     * If an error occurs, the write is ignored.
      *
      * @param key   The preference key under which the value is stored.
      * @param value The boolean value to store.
@@ -224,8 +200,7 @@ public class SharedPreferencesManager {
         checkInitialization();
         try {
             sharedPreferences.edit().putBoolean(key, value).apply();
-        } catch (Exception e) {
-            SentryManager.captureStaticException(e);
+        } catch (Exception ignored) {
         }
     }
 
@@ -243,7 +218,6 @@ public class SharedPreferencesManager {
         try {
             return sharedPreferences.getBoolean(key, defaultValue);
         } catch (Exception e) {
-            SentryManager.captureStaticException(e);
             return defaultValue;
         }
     }
@@ -253,7 +227,6 @@ public class SharedPreferencesManager {
         try {
             sharedPreferences.edit().putLong(key, value).apply();
         } catch (Exception e) {
-            SentryManager.captureStaticException(e);
         }
     }
 
@@ -262,7 +235,6 @@ public class SharedPreferencesManager {
         try {
             return sharedPreferences.getLong(key, defaultValue);
         } catch (Exception e) {
-            SentryManager.captureStaticException(e);
             return defaultValue;
         }
     }

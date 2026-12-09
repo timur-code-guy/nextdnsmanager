@@ -6,8 +6,6 @@ import androidx.biometric.BiometricManager;
 import androidx.biometric.BiometricPrompt;
 import androidx.core.content.ContextCompat;
 
-import com.doubleangels.nextdnsmanagement.sentry.SentryManager;
-
 import java.util.concurrent.Executor;
 
 public class BiometricLock {
@@ -22,19 +20,14 @@ public class BiometricLock {
         if (activity.isFinishing() || activity.isDestroyed()) {
             return false;
         }
-        SentryManager sentryManager = new SentryManager(activity);
         try {
             BiometricManager biometricManager = BiometricManager.from(activity);
             int canAuth = biometricManager.canAuthenticate(
                     BiometricManager.Authenticators.BIOMETRIC_STRONG
                             | BiometricManager.Authenticators.DEVICE_CREDENTIAL);
             boolean result = (canAuth == BiometricManager.BIOMETRIC_SUCCESS);
-            if (!result) {
-                sentryManager.captureMessage("Biometric authentication not available. Status: " + canAuth);
-            }
             return result;
-        } catch (Exception e) {
-            sentryManager.captureException(e);
+        } catch (Exception ignored) {
             return false;
         }
     }
@@ -48,7 +41,6 @@ public class BiometricLock {
             return;
         }
 
-        SentryManager sentryManager = new SentryManager(activity);
         Executor executor = ContextCompat.getMainExecutor(activity);
 
         BiometricPrompt biometricPrompt = new BiometricPrompt(activity,
@@ -61,8 +53,6 @@ public class BiometricLock {
                         if (activity.isFinishing() || activity.isDestroyed()) {
                             return;
                         }
-                        String errorMessage = "Biometric authentication error (" + errorCode + "): " + errString;
-                        sentryManager.captureMessage(errorMessage);
                         callback.onAuthenticationError(errorCode, errString.toString());
                     }
 
@@ -82,8 +72,6 @@ public class BiometricLock {
                         if (activity.isFinishing() || activity.isDestroyed()) {
                             return;
                         }
-                        String failMessage = "Biometric authentication failed: unrecognized biometric input.";
-                        sentryManager.captureMessage(failMessage);
                         callback.onAuthenticationFailed();
                     }
                 });
@@ -99,7 +87,6 @@ public class BiometricLock {
         try {
             biometricPrompt.authenticate(promptInfo);
         } catch (Exception e) {
-            sentryManager.captureException(e);
             callback.onAuthenticationError(BiometricPrompt.ERROR_HW_UNAVAILABLE, e.getMessage());
         }
     }

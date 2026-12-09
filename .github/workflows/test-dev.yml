@@ -38,7 +38,7 @@ jobs:
         run: ./gradlew test --no-daemon
 
       - name: Run Android Lint
-        run: ./gradlew lintGmsRelease lintFossRelease --no-daemon
+        run: ./gradlew lintRelease --no-daemon
 
-      - name: Build release APKs
-        run: ./gradlew assembleGmsRelease assembleFossRelease --no-daemon
+      - name: Build release APK
+        run: ./gradlew assembleRelease --no-daemon

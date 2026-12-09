@@ -1,7 +1,5 @@
 plugins {
     id "com.android.application"
-    id "io.sentry.android.gradle" version "6.13.0"
-    id "com.google.gms.google-services"
 }
 
 android {
@@ -11,20 +9,8 @@ android {
         minSdkVersion 32
         targetSdk = 37
         versionCode 274
-        versionName "5.5.25"
+        versionName "5.5.26"
         resourceConfigurations += ["en", "zh", "nl", "fi", "fr", "de", "in", "it", "ja", "pl", "pt", "es", "sv", "tr"]
-    }
-
-    productFlavors {
-        flavorDimensions "version"
-        gms {
-            dimension "version"
-            applicationId "com.doubleangels.nextdnsmanagement"
-        }
-        foss {
-            dimension "version"
-            applicationId "com.doubleangels.nextdnsmanagement"
-        }
     }
 
     buildTypes {
@@ -62,6 +48,12 @@ android {
     }
 }
 
+androidComponents {
+    beforeVariants(selector().withBuildType("debug")) { variant ->
+        variant.enable = false
+    }
+}
+
 dependencies {
     implementation "androidx.activity:activity:1.13.0"
     implementation 'androidx.core:core:1.19.0'
@@ -74,32 +66,8 @@ dependencies {
     implementation 'androidx.startup:startup-runtime:1.2.0'
     implementation 'androidx.webkit:webkit:1.16.0'
     implementation 'com.google.android.material:material:1.14.0'
-    gmsImplementation 'com.google.firebase:firebase-messaging:25.1.0'
     implementation 'com.squareup.okhttp3:okhttp:5.4.0'
     implementation 'com.google.code.gson:gson:2.14.0'
     implementation 'de.hdodenhof:circleimageview:3.1.0'
     implementation 'androidx.profileinstaller:profileinstaller:1.4.1'
-    implementation 'io.sentry:sentry-android:8.46.0'
-    debugImplementation 'com.squareup.leakcanary:leakcanary-android:2.14'
-}
-
-def sentryUploadEnabled = System.getenv("SENTRY_AUTH_TOKEN") != null
-
-sentry {
-    authToken = System.getenv("SENTRY_AUTH_TOKEN")
-    includeProguardMapping = true
-    autoUploadProguardMapping = sentryUploadEnabled
-    uploadNativeSymbols = sentryUploadEnabled
-    autoUploadNativeSymbols = sentryUploadEnabled
-    includeNativeSources = sentryUploadEnabled
-    includeSourceContext = sentryUploadEnabled
-    ignoredBuildTypes = ["debug"]
-}
-
-afterEvaluate {
-    tasks.matching { task ->
-        task.name.startsWith("processFoss") && task.name.endsWith("GoogleServices")
-    }.configureEach { task ->
-        task.enabled = false
-    }
 }

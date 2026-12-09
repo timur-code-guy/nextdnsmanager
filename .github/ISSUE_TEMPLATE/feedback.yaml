@@ -20,15 +20,6 @@ body:
       label: App Version
       description: What version of the app are you using? (You can usually find this in the app's settings)
   - type: dropdown
-    id: build-flavor
-    attributes:
-      label: Build Flavor
-      description: Which build of the app are you using?
-      options:
-        - GMS (Google Play)
-        - FOSS (F-Droid/GitHub)
-        - Not sure
-  - type: dropdown
     id: feedback-type
     attributes:
       label: Type of Feedback

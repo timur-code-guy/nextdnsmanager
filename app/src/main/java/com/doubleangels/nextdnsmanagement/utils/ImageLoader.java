@@ -7,8 +7,6 @@ import android.widget.ImageView;
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
 
-import com.doubleangels.nextdnsmanagement.sentry.SentryManager;
-
 /**
  * Optimized image loading utility with memory management and caching.
  * Provides efficient image loading with proper memory cleanup and recycling.
@@ -33,8 +31,7 @@ public class ImageLoader {
             if (drawable != null) {
                 imageView.setImageDrawable(drawable);
             }
-        } catch (Exception e) {
-            SentryManager.captureStaticException(e);
+        } catch (Exception ignored) {
         }
     }
 

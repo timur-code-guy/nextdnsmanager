@@ -28,7 +28,6 @@
     <string name="disclaimer_title">friskrivningsklausul</string>
     <string name="donation">Donera</string>
     <string name="donation_name">Om du gillar denna app och vill donera, kan du göra det här. Observera att detta är helt frivilligt. Tack för ditt stöd!</string>
-    <string name="sentry">Sentry</string>
     <string name="feedback">Om du vill, fyll i en snabb undersökning för att hjälpa mig att förbättra appen.</string>
     <string name="feedback_title">Feedback</string>
     <string name="generic_content_description">Detta är en generisk innehållsbeskrivning.</string>
@@ -55,9 +54,6 @@
     <string name="refresh_title">Uppdatera</string>
     <string name="redact">Redact</string>
     <string name="redact_summary">Kolla in Redact - ta bort dold EXIF-metadata från foton och videor innan du delar.</string>
-    <string name="sentry_enable_instructions">Aktivera Sentry</string>
-    <string name="sentry_info">Läs Mer</string>
-    <string name="sentry_info_instructions">Tryck för att läsa mer om Sentry.</string>
     <string name="settings">Inställningar</string>
     <string name="settings_activity_title">Inställningar</string>
     <string name="tally_issues">Om du inte har ett GitHub-konto kan du rapportera ett problem här.</string>
@@ -67,8 +63,6 @@
     <string name="unlock_title">Lås upp</string>
     <string name="user_agreement">Användaravtal</string>
     <string name="version">Versionen</string>
-    <string name="whitelist_domains">Om du aktiverar Sentry, vänligen vitlista dessa domäner i din NextDNS-konfiguration.</string>
-    <string name="whitelist_instructions">Vänligen överväg att välja till Sentry felspårning. Detta samlar inte in någon personlig information och hjälper mig att göra appen bättre.</string>
     <string-array name="dark_mode_entries">
         <item>Följ systemet</item>
         <item>På</item>

@@ -40,24 +40,12 @@ body:
       label: Device Model
       description: What kind of device do you have? (e.g., Samsung Galaxy S22)
   - type: dropdown
-    id: build-flavor
-    attributes:
-      label: Build Flavor
-      description: Which build of the app are you using?
-      options:
-        - GMS (Google Play)
-        - FOSS (F-Droid/GitHub)
-        - Not sure
-  - type: dropdown
     id: install-source
     attributes:
       label: Original Install Source
       description: Where did you first install this app from? (Important for update/signing issues.)
       options:
-        - Google Play Store
-        - F-Droid
-        - GitHub (app-release.apk / GMS)
-        - GitHub (app-release-foss.apk / FOSS)
+        - GitHub (app-release.apk)
         - Third-party APK store (APKPure, etc.)
         - Not sure
   - type: textarea
@@ -90,11 +78,6 @@ body:
     attributes:
       label: Screenshots/Videos
       description: If applicable, add screenshots or videos to help explain the problem. You can drag and drop images here.
-  - type: textarea
-    id: logs
-    attributes:
-      label: Logs/Crash Reports
-      description: If you have any relevant logs, crash reports, or error messages, please paste them here.
   - type: textarea
     id: additional-info
     attributes:

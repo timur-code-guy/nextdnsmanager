@@ -1,28 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="author_name">DoubleAngels</string>
-    <string name="author_real_name">Matt VerLee</string>
+    <string name="author_name">DoubleAngels &amp; Timur</string>
+    <string name="author_real_name">Matt VerLee &amp; Timur (@timur-code-guy)</string>
+    <string name="fork_notice">Timur (@timur-code-guy) is the second developer and maintains this fork. Original project owner: Matt VerLee (DoubleAngels).</string>
     <string name="donation_url">https://donate.stripe.com/4gw8yhbvH0mg6SQ7ss</string>
-    <string name="github_profile_url">https://github.com/doubleangels</string>
-    <string name="github_url">https://github.com/doubleangels/nextdnsmanager</string>
-    <string name="github_issues_url">https://github.com/doubleangels/nextdnsmanager/issues</string>
+    <string name="github_profile_url">https://github.com/timur-code-guy/nextdnsmanager</string>
+    <string name="github_url">https://github.com/timur-code-guy/nextdnsmanager</string>
+    <string name="github_issues_url">https://github.com/timur-code-guy/nextdnsmanager/issues</string>
     <string name="main_url">https://my.nextdns.io/</string>
     <string name="nextdns_privacy_policy_url">https://nextdns.io/privacy</string>
     <string name="nextdns_protocol">protocol</string>
     <string name="nextdns_status">status</string>
     <string name="nextdns_user_agreement_url">https://help.nextdns.io/terms</string>
     <string name="ping_url">https://ping.nextdns.io</string>
-    <string name="privacy_policy_url">https://doubleangels.github.io/privacypolicy/nextdns.html</string>
-    <string name="redact_url">https://play.google.com/store/apps/details?id=com.doubleangels.redact</string>
-    <string name="sentry_info_url">https://github.com/getsentry/sentry</string>
-    <string name="tally_feedback_url">https://tally.so/r/3Nbp4b</string>
-    <string name="tally_incorrect_translation_url">https://tally.so/r/3NRPvj</string>
-    <string name="tally_issues_url">https://tally.so/r/wkJb0M</string>
+    <string name="privacy_policy_url">https://github.com/timur-code-guy/nextdnsmanager#is-this-app-secure-can-you-access-my-account-or-view-my-dns-queries</string>
+    <string name="redact_url">https://github.com/timur-code-guy/nextdnsmanager</string>
+    <string name="tally_feedback_url">https://github.com/timur-code-guy/nextdnsmanager/issues/new/choose</string>
+    <string name="tally_incorrect_translation_url">https://github.com/timur-code-guy/nextdnsmanager/issues/new/choose</string>
+    <string name="tally_issues_url">https://github.com/timur-code-guy/nextdnsmanager/issues/new/choose</string>
     <string name="test_url">https://test.nextdns.io</string>
     <string name="using_nextdns_status">OK</string>
-    <string name="versions_url">https://github.com/doubleangels/nextdnsmanager/releases</string>
-    <string name="whitelist_domain_1">*.o244019.sentry.io</string>
-    <string name="whitelist_domain_2">*.o244019.ingest.sentry.io</string>
+    <string name="versions_url">https://github.com/timur-code-guy/nextdnsmanager/releases</string>
     <string-array name="dark_mode_entries_values">
         <item>match</item>
         <item>on</item>

@@ -1,7 +1,5 @@
 package com.doubleangels.nextdnsmanagement;
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.Configuration;
@@ -19,8 +17,6 @@ import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.SwitchPreference;
 
 import com.doubleangels.nextdnsmanagement.biometriclock.BiometricLock;
-import com.doubleangels.nextdnsmanagement.sentry.SentryInitializer;
-import com.doubleangels.nextdnsmanagement.sentry.SentryManager;
 import com.doubleangels.nextdnsmanagement.sharedpreferences.SharedPreferencesManager;
 import com.doubleangels.nextdnsmanagement.utils.ExternalLinkHandler;
 import com.doubleangels.nextdnsmanagement.utils.InsetsHelper;
@@ -28,19 +24,13 @@ import com.doubleangels.nextdnsmanagement.utils.InsetsHelper;
 import java.util.Locale;
 
 /**
- * Activity for application settings. It initializes shared preferences, sets up
- * error logging (Sentry),
+ * Activity for application settings. It initializes shared preferences,
  * configures dark mode settings, and loads the SettingsFragment.
  */
 public class SettingsActivity extends BaseActivity {
 
-    // Sentry manager instance for capturing errors
-    public SentryManager sentryManager;
-
     /**
-     * Called when the activity is created. Sets up shared preferences, error
-     * logging,
-     * dark mode configuration, and initializes the settings views.
+     * Called when the activity is created to initialize preferences and views.
      *
      * @param savedInstanceState Bundle containing saved state data, if any.
      */
@@ -50,7 +40,6 @@ public class SettingsActivity extends BaseActivity {
         setContentView(R.layout.activity_settings);
         setupInsets();
 
-        sentryManager = new SentryManager(this);
         if (SharedPreferencesManager.isInitialized()) {
             finishSettingsStartup();
         } else {
@@ -62,23 +51,8 @@ public class SettingsActivity extends BaseActivity {
         if (isFinishing()) {
             return;
         }
-        try {
-            if (sentryManager.isEnabled()) {
-                SentryInitializer.initialize(this);
-            }
-        } catch (Exception e) {
-            sentryManager.captureException(e);
-        }
-        try {
-            setupDarkModeForActivity(SharedPreferencesManager.getString("dark_mode", "match"));
-        } catch (Exception e) {
-            sentryManager.captureException(e);
-        }
-        try {
-            initializeViews();
-        } catch (Exception e) {
-            sentryManager.captureException(e);
-        }
+        setupDarkModeForActivity(SharedPreferencesManager.getString("dark_mode", "match"));
+        initializeViews();
     }
 
     private void setupInsets() {
@@ -108,9 +82,6 @@ public class SettingsActivity extends BaseActivity {
      * @param darkMode The dark mode setting value from shared preferences.
      */
     public void setupDarkModeForActivity(String darkMode) {
-        if (sentryManager != null) {
-            sentryManager.captureMessage("Dark mode setting: " + darkMode);
-        }
         if (darkMode.contains("match")) {
             AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
         } else if (darkMode.contains("on")) {
@@ -136,9 +107,6 @@ public class SettingsActivity extends BaseActivity {
      */
     public static class SettingsFragment extends PreferenceFragmentCompat {
 
-        // Shared SentryManager instance for this fragment — avoids repeated instantiation
-        private SentryManager sentryManager;
-
         /**
          * Called during fragment creation to initialize the preference hierarchy from
          * an XML resource.
@@ -148,25 +116,12 @@ public class SettingsActivity extends BaseActivity {
          */
         @Override
         public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
-            sentryManager = new SentryManager(requireContext());
-            try {
-                // Load preferences from the XML resource
-                setPreferencesFromResource(R.xml.root_preferences, rootKey);
-            } catch (Exception e) {
-                sentryManager.captureException(e);
-            }
+            setPreferencesFromResource(R.xml.root_preferences, rootKey);
             if (!SharedPreferencesManager.isInitialized()) {
                 return;
             }
             try {
-                // Set the initial visibility of Sentry-related preferences
-                setInitialSentryVisibility(SharedPreferencesManager.getBoolean("sentry_enable", false));
-            } catch (Exception e) {
-                sentryManager.captureException(e);
-            }
-            try {
                 // Retrieve references to various preferences
-                SwitchPreference sentryEnablePreference = findPreference("sentry_enable");
                 SwitchPreference appLockPreference = findPreference("app_lock_enable");
                 ListPreference darkModePreference = findPreference("dark_mode");
                 final BiometricLock biometricLock = new BiometricLock((AppCompatActivity) requireContext());
@@ -176,9 +131,6 @@ public class SettingsActivity extends BaseActivity {
                     setPreferenceVisibility("applock", false);
                 }
                 // Set up change listeners for each preference
-                if (sentryEnablePreference != null) {
-                    setupSentryChangeListener(sentryEnablePreference);
-                }
                 if (appLockPreference != null) {
                     setupAppLockChangeListener(appLockPreference);
                 }
@@ -186,9 +138,6 @@ public class SettingsActivity extends BaseActivity {
                     setupDarkModeChangeListener(darkModePreference);
                 }
                 // Setup buttons that perform various actions
-                setupButton("whitelist_domain_1_button", R.string.whitelist_domain_1);
-                setupButton("whitelist_domain_2_button", R.string.whitelist_domain_2);
-                setupButton("sentry_info_button", R.string.sentry_info_url);
                 setupButtonForIntent("author_button");
                 setupButton("feedback_button", R.string.tally_feedback_url);
                 setupButton("github_button", R.string.github_url);
@@ -208,43 +157,8 @@ public class SettingsActivity extends BaseActivity {
                 if (versionPreference != null) {
                     versionPreference.setSummary(versionName);
                 }
-            } catch (Exception e) {
-                sentryManager.captureException(e);
+            } catch (Exception ignored) {
             }
-        }
-
-        /**
-         * Releases resources when the fragment's view is destroyed.
-         */
-        @Override
-        public void onDestroyView() {
-            super.onDestroyView();
-            sentryManager = null;
-        }
-
-        private void captureMessageIfAvailable(String message) {
-            if (sentryManager != null) {
-                sentryManager.captureMessage(message);
-            }
-        }
-
-        private void captureExceptionIfAvailable(Exception e) {
-            if (sentryManager != null) {
-                sentryManager.captureException(e);
-            } else if (getContext() != null) {
-                new SentryManager(requireContext()).captureException(e);
-            }
-        }
-
-        /**
-         * Sets the initial visibility of Sentry-related preferences.
-         *
-         * @param visibility The visibility flag for Sentry preferences.
-         */
-        private void setInitialSentryVisibility(Boolean visibility) {
-            setPreferenceVisibility("whitelist_domains", visibility);
-            setPreferenceVisibility("whitelist_domain_1_button", visibility);
-            setPreferenceVisibility("whitelist_domain_2_button", visibility);
         }
 
         /**
@@ -270,25 +184,8 @@ public class SettingsActivity extends BaseActivity {
             Preference button = findPreference(buttonKey);
             if (button != null) {
                 button.setOnPreferenceClickListener(preference -> {
-                    try {
-                        // If the button is for whitelisting a domain, copy the text to clipboard
-                        if ("whitelist_domain_1_button".equals(buttonKey)
-                                || "whitelist_domain_2_button".equals(buttonKey)) {
-                            ClipboardManager clipboardManager = (ClipboardManager) requireContext()
-                                    .getSystemService(Context.CLIPBOARD_SERVICE);
-                            CharSequence copiedText = getString(textResource);
-                            ClipData copiedData = ClipData.newPlainText("text", copiedText);
-                            clipboardManager.setPrimaryClip(copiedData);
-                            Toast.makeText(getContext(), R.string.text_copied, Toast.LENGTH_SHORT).show();
-                        } else {
-                            ExternalLinkHandler.openExternalLink(requireContext(),
-                                    Uri.parse(getString(textResource)));
-                        }
-                    } catch (Exception e) {
-                        if (getContext() != null) {
-                            new SentryManager(getContext()).captureException(e);
-                        }
-                    }
+                    ExternalLinkHandler.openExternalLink(requireContext(),
+                            Uri.parse(getString(textResource)));
                     return true;
                 });
             }
@@ -315,10 +212,6 @@ public class SettingsActivity extends BaseActivity {
                     } catch (SecurityException e) {
                         Toast.makeText(getContext(), R.string.activity_open_security_error,
                                 Toast.LENGTH_LONG).show();
-                    } catch (Exception e) {
-                        if (getContext() != null) {
-                            new SentryManager(getContext()).captureException(e);
-                        }
                     }
                     return true;
                 });
@@ -333,17 +226,13 @@ public class SettingsActivity extends BaseActivity {
         private void setupDarkModeChangeListener(ListPreference setting) {
             setting.setOnPreferenceChangeListener((preference, newValue) -> {
                 try {
-                    // Log and save the new dark mode setting
-                    new SentryManager(requireContext())
-                            .captureMessage("Dark mode set to " + newValue.toString() + ".");
                     SharedPreferencesManager.putString("dark_mode", newValue.toString());
 
                     // Apply the dark mode change immediately
                     if (getActivity() instanceof SettingsActivity) {
                         ((SettingsActivity) getActivity()).setupDarkModeForActivity(newValue.toString());
                     }
-                } catch (Exception e) {
-                    captureExceptionIfAvailable(e);
+                } catch (Exception ignored) {
                 }
                 return true;
             });
@@ -380,62 +269,28 @@ public class SettingsActivity extends BaseActivity {
                                         public void onAuthenticationSucceeded() {
                                             SharedPreferencesManager.putBoolean("app_lock_enable", newValueBoolean);
                                             setting.setChecked(newValueBoolean);
-                                            captureMessageIfAvailable(
-                                                    "App lock set to " + newValueBoolean + " after biometric authentication.");
                                         }
 
                                         @Override
                                         public void onAuthenticationError(int errorCode, String error) {
                                             setting.setChecked(currentValue);
-                                            captureMessageIfAvailable(
-                                                    "App lock change failed - authentication error: " + error);
                                         }
 
                                         @Override
                                         public void onAuthenticationFailed() {
                                             setting.setChecked(currentValue);
-                                            captureMessageIfAvailable(
-                                                    "App lock change failed - authentication failed");
                                         }
                                     });
                         } else {
                             setting.setChecked(currentValue);
-                            captureMessageIfAvailable(
-                                    "Cannot change app lock - biometric authentication not available");
                         }
                         return false;
                     }
-                } catch (Exception e) {
-                    captureExceptionIfAvailable(e);
+                } catch (Exception ignored) {
                 }
                 return true;
             });
         }
 
-        /**
-         * Sets up a listener to handle changes to the Sentry preference.
-         *
-         * @param switchPreference The Sentry switch preference.
-         */
-        private void setupSentryChangeListener(SwitchPreference switchPreference) {
-            if (switchPreference != null) {
-                switchPreference.setOnPreferenceChangeListener((preference, newValue) -> {
-                    try {
-                        // Log and update the Sentry preference
-                        sentryManager
-                                .captureMessage("Sentry set to " + newValue.toString() + ".");
-                        boolean isEnabled = (boolean) newValue;
-                        SharedPreferencesManager.putBoolean("sentry_enable", isEnabled);
-                        // Update visibility for Sentry-related preferences
-                        setPreferenceVisibility("whitelist_domains", isEnabled);
-                        setPreferenceVisibility("whitelist_domain_1_button", isEnabled);
-                        setPreferenceVisibility("whitelist_domain_2_button", isEnabled);
-                    } catch (Exception e) {
-                        sentryManager.captureException(e);
-                    }
-                    return true;
-                });
-            }
-        }
     }
 }

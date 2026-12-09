@@ -28,7 +28,6 @@
     <string name="disclaimer_title">Avertissement</string>
     <string name="donation">Faites un don</string>
     <string name="donation_name">Si vous appréciez cette application et que vous souhaitez faire un don, vous pouvez le faire ici. Veuillez noter que c\'est complètement optionnel. Merci pour votre soutien !</string>
-    <string name="sentry">Sentry</string>
     <string name="feedback">Si vous le souhaitez, veuillez remplir un court sondage pour m\'aider à améliorer l\'application.</string>
     <string name="feedback_title">Retour d\'information</string>
     <string name="generic_content_description">Il s\'agit d\'une description générique du contenu.</string>
@@ -55,9 +54,6 @@
     <string name="refresh_title">Actualiser</string>
     <string name="redact">Redact</string>
     <string name="redact_summary">Découvrez Redact - supprimez les métadonnées EXIF cachées des photos et vidéos avant de les partager.</string>
-    <string name="sentry_enable_instructions">Activer Sentry</string>
-    <string name="sentry_info">En Savoir Plus</string>
-    <string name="sentry_info_instructions">Appuyez pour en savoir plus sur Sentry.</string>
     <string name="settings">Paramètres</string>
     <string name="settings_activity_title">Paramètres</string>
     <string name="tally_issues">Si vous n\'avez pas de compte GitHub, vous pouvez signaler un problème ici.</string>
@@ -67,8 +63,6 @@
     <string name="unlock_title">Déverrouiller</string>
     <string name="user_agreement">Contrat d\'utilisation</string>
     <string name="version">Version</string>
-    <string name="whitelist_domains">Si vous activez Sentry, veuillez mettre ces domaines en liste blanche dans votre configuration NextDNS.</string>
-    <string name="whitelist_instructions">Veuillez envisager d\'opter pour le suivi des erreurs Sentry. Cela ne collecte aucune information personnelle et m\'aide à améliorer l\'application.</string>
     <string-array name="dark_mode_entries">
         <item>Suivre le système</item>
         <item>Activé</item>

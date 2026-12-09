@@ -5,21 +5,16 @@ import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.View;
 
-import com.doubleangels.nextdnsmanagement.sentry.SentryInitializer;
-import com.doubleangels.nextdnsmanagement.sentry.SentryManager;
 import com.doubleangels.nextdnsmanagement.utils.InsetsHelper;
 
 import java.util.Locale;
 
 /**
- * Activity for displaying status information. It initializes Sentry for error
- * logging,
- * configures the status bar appearance based on the device's UI mode, and sets
+ * Activity for displaying status information. It configures the status bar
+ * appearance based on the device's UI mode, and sets
  * the appropriate locale.
  */
 public class StatusActivity extends BaseActivity {
-
-    public SentryManager sentryManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -27,22 +22,6 @@ public class StatusActivity extends BaseActivity {
         setContentView(R.layout.activity_status);
         setupInsets();
 
-        sentryManager = new SentryManager(this);
-        try {
-            if (sentryManager.isEnabled()) {
-                SentryInitializer.initialize(this);
-            }
-        } catch (Exception e) {
-            sentryManager.captureException(e);
-        }
-    }
-
-    @Override
-    protected void onDestroy() {
-        if (sentryManager != null) {
-            sentryManager = null;
-        }
-        super.onDestroy();
     }
 
     @Override

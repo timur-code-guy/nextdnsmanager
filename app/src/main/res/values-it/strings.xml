@@ -28,7 +28,6 @@
     <string name="disclaimer_title">Esclusione di responsabilità</string>
     <string name="donation">Fai una donazione</string>
     <string name="donation_name">Se ti piace questa app e desideri donare, puoi farlo qui. Attenzione, questo è completamente opzionale. Grazie per il tuo supporto!</string>
-    <string name="sentry">Sentry</string>
     <string name="feedback">Se lo desideri, compila un breve sondaggio per aiutarmi a migliorare l\'app.</string>
     <string name="feedback_title">Feedback</string>
     <string name="generic_content_description">Questa è una descrizione generica del contenuto.</string>
@@ -55,9 +54,6 @@
     <string name="refresh_title">Aggiorna</string>
     <string name="redact">Redact</string>
     <string name="redact_summary">Scopri Redact - rimuovi i metadati EXIF nascosti da foto e video prima di condividerli.</string>
-    <string name="sentry_enable_instructions">Abilita Sentry</string>
-    <string name="sentry_info">Scopri Di Più</string>
-    <string name="sentry_info_instructions">Tocca per saperne di più su Sentry.</string>
     <string name="settings">Impostazioni</string>
     <string name="settings_activity_title">Impostazioni</string>
     <string name="tally_issues">Se non hai un account GitHub, puoi segnalare un problema qui.</string>
@@ -67,8 +63,6 @@
     <string name="unlock_title">Sblocca</string>
     <string name="user_agreement">Accordo con l\'utente</string>
     <string name="version">Versione</string>
-    <string name="whitelist_domains">Se si abilita Sentry, si prega di whitelist questi domini nella configurazione NextDNS.</string>
-    <string name="whitelist_instructions">Si prega di considerare di optare per il monitoraggio degli errori Sentry. Questo non raccoglie alcuna informazione personale e mi aiuta a migliorare l\'app.</string>
     <string-array name="dark_mode_entries">
         <item>Segui il sistema</item>
         <item>Attivo</item>

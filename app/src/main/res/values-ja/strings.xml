@@ -28,7 +28,6 @@
     <string name="disclaimer_title">免責事項</string>
     <string name="donation">寄付</string>
     <string name="donation_name">このアプリを楽しんで寄付したい場合は、こちらで行うことができます。ご注意ください。これは完全に任意です。ご支援ありがとうございます！</string>
-    <string name="sentry">Sentry</string>
     <string name="feedback">よろしければ、アプリを改善するための簡単なアンケートにご記入ください。</string>
     <string name="feedback_title">フィードバック</string>
     <string name="generic_content_description">これは一般的な内容説明です。</string>
@@ -55,9 +54,6 @@
     <string name="refresh_title">リフレッシュ</string>
     <string name="redact">Redact</string>
     <string name="redact_summary">Redactをチェック - 共有前に写真や動画から非表示のEXIFメタデータを削除できます。</string>
-    <string name="sentry_enable_instructions">Sentry を有効にする</string>
-    <string name="sentry_info">もっと詳しく</string>
-    <string name="sentry_info_instructions">Sentry について詳しく知るには、タップしてください。</string>
     <string name="settings">設定</string>
     <string name="settings_activity_title">設定</string>
     <string name="tally_issues">GitHubアカウントをお持ちでない場合は、ここから問題を報告できます。</string>
@@ -67,8 +63,6 @@
     <string name="unlock_title">解除</string>
     <string name="user_agreement">ユーザー契約</string>
     <string name="version">バージョン</string>
-    <string name="whitelist_domains">Sentryを有効にする場合は、NextDNS設定でこれらのドメインをホワイトリストに登録してください。</string>
-    <string name="whitelist_instructions">Sentry error trackingへの参加を検討してください。これは個人情報を収集するものではなく、アプリを改善するのに役立ちます。</string>
     <string-array name="dark_mode_entries">
         <item>システムに従う</item>
         <item>オン</item>
