@@ -139,13 +139,9 @@ public class SettingsActivity extends BaseActivity {
                 }
                 // Setup buttons that perform various actions
                 setupButtonForIntent("author_button");
-                setupButton("feedback_button", R.string.tally_feedback_url);
                 setupButton("github_button", R.string.github_url);
                 setupButton("github_issue_button", R.string.github_issues_url);
                 setupButton("donation_button", R.string.donation_url);
-                setupButton("redact_button", R.string.redact_url);
-                setupButton("tally_issues_button", R.string.tally_issues_url);
-                setupButton("translate_button", R.string.tally_incorrect_translation_url);
                 setupButton("privacy_policy_button", R.string.privacy_policy_url);
                 setupButton("nextdns_privacy_policy_button", R.string.nextdns_privacy_policy_url);
                 setupButton("nextdns_user_agreement_button", R.string.nextdns_user_agreement_url);

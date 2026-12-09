@@ -28,8 +28,6 @@
     <string name="disclaimer_title">Descargo de responsabilidad</string>
     <string name="donation">Donar</string>
     <string name="donation_name">Si te gusta esta aplicación y deseas donar, puedes hacerlo aquí. Ten en cuenta que esto es completamente opcional. ¡Gracias por tu apoyo!</string>
-    <string name="feedback">Si lo deseas, completa una breve encuesta para ayudarme a mejorar la aplicación.</string>
-    <string name="feedback_title">Comentarios</string>
     <string name="generic_content_description">Se trata de una descripción de contenido genérica.</string>
     <string name="github">Github</string>
     <string name="github_summary">Pulse para ver el repositorio Github de esta aplicación.</string>
@@ -52,13 +50,8 @@
     <string name="privacy_policy">Política de privacidad de NextDNS Manager</string>
     <string name="private_dns">DNS Privado</string>
     <string name="refresh_title">Refrescar</string>
-    <string name="redact">Redact</string>
-    <string name="redact_summary">Echa un vistazo a Redact - elimina metadatos EXIF ocultos de fotos y vídeos antes de compartirlos.</string>
     <string name="settings">Ajustes</string>
     <string name="settings_activity_title">Ajustes</string>
-    <string name="tally_issues">Si no tienes una cuenta de GitHub, puedes reportar un problema aquí.</string>
-    <string name="translate">Traducir</string>
-    <string name="translate_summary">Si ves alguna traducción incorrecta, por favor ayúdame a arreglarlas aquí.</string>
     <string name="unlock_description">Autentícate para acceder y cambiar tus configuraciones.</string>
     <string name="unlock_title">Desbloquear</string>
     <string name="user_agreement">Acuerdo de usuario</string>

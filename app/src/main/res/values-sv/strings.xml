@@ -28,8 +28,6 @@
     <string name="disclaimer_title">friskrivningsklausul</string>
     <string name="donation">Donera</string>
     <string name="donation_name">Om du gillar denna app och vill donera, kan du göra det här. Observera att detta är helt frivilligt. Tack för ditt stöd!</string>
-    <string name="feedback">Om du vill, fyll i en snabb undersökning för att hjälpa mig att förbättra appen.</string>
-    <string name="feedback_title">Feedback</string>
     <string name="generic_content_description">Detta är en generisk innehållsbeskrivning.</string>
     <string name="github">Github</string>
     <string name="github_summary">Tryck för att visa appens Github förråd.</string>
@@ -52,13 +50,8 @@
     <string name="privacy_policy">Sekretesspolicy för NextDNS Manager</string>
     <string name="private_dns">Privat DNS</string>
     <string name="refresh_title">Uppdatera</string>
-    <string name="redact">Redact</string>
-    <string name="redact_summary">Kolla in Redact - ta bort dold EXIF-metadata från foton och videor innan du delar.</string>
     <string name="settings">Inställningar</string>
     <string name="settings_activity_title">Inställningar</string>
-    <string name="tally_issues">Om du inte har ett GitHub-konto kan du rapportera ett problem här.</string>
-    <string name="translate">Översätt</string>
-    <string name="translate_summary">Om du ser några felaktiga översättningar, var snäll och hjälp mig att fixa dem här.</string>
     <string name="unlock_description">Autentisera dig för att komma åt och ändra dina inställningar.</string>
     <string name="unlock_title">Lås upp</string>
     <string name="user_agreement">Användaravtal</string>

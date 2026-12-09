@@ -37,25 +37,9 @@
             app:summary="@string/github_issues_summary"
             app:title="@string/issues" />
         <Preference
-            app:key="tally_issues_button"
-            app:summary="@string/tally_issues"
-            app:title="@string/issues" />
-        <Preference
             app:key="donation_button"
             app:summary="@string/donation_name"
             app:title="@string/donation" />
-        <Preference
-            app:key="redact_button"
-            app:summary="@string/redact_summary"
-            app:title="@string/redact" />
-    </PreferenceCategory>
-    <PreferenceCategory
-        app:title="@string/translate"
-        app:selectable="false">
-        <Preference
-            app:key="translate_button"
-            app:summary="@string/translate_summary"
-            app:title="@string/translate" />
     </PreferenceCategory>
     <PreferenceCategory
         app:key="privacy"
@@ -87,10 +71,6 @@
             app:key="permission_button"
             app:summary="@string/permission"
             app:title="@string/permission_title" />
-        <Preference
-            app:key="feedback_button"
-            app:summary="@string/feedback"
-            app:title="@string/feedback_title"/>
         <Preference
             app:key="version_button"
             app:summary="0.0"

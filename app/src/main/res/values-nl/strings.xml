@@ -28,8 +28,6 @@
     <string name="disclaimer_title">Vrijwaring</string>
     <string name="donation">Doneer</string>
     <string name="donation_name">Als u deze app leuk vindt en wilt doneren, kunt u dit hier doen. Let op, dit is volledig optioneel. Bedankt voor uw steun!</string>
-    <string name="feedback">Als je wilt, vul dan een korte enquête in om me te helpen de app te verbeteren.</string>
-    <string name="feedback_title">Feedback</string>
     <string name="generic_content_description">Dit is een algemene inhoudsbeschrijving.</string>
     <string name="github">Github</string>
     <string name="github_summary">Tik om de Github repository van deze app te bekijken.</string>
@@ -52,13 +50,8 @@
     <string name="privacy_policy">Privacybeleid van NextDNS Manager</string>
     <string name="private_dns">Privé DNS</string>
     <string name="refresh_title">Vernieuwen</string>
-    <string name="redact">Redact</string>
-    <string name="redact_summary">Bekijk Redact - verwijder verborgen EXIF-metadata uit foto\'s en video\'s voordat je ze deelt.</string>
     <string name="settings">Instellingen</string>
     <string name="settings_activity_title">Instellingen</string>
-    <string name="tally_issues">Als je geen GitHub-account hebt, kun je hier een probleem melden.</string>
-    <string name="translate">Vertaal</string>
-    <string name="translate_summary">Als je een onjuiste vertaling ziet, help me dan deze hier op te lossen.</string>
     <string name="unlock_description">Verifieer je identiteit om toegang te krijgen tot en wijzigingen aan te brengen in je instellingen.</string>
     <string name="unlock_title">Ontgrendel</string>
     <string name="user_agreement">Gebruikersovereenkomst</string>

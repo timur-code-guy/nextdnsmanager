@@ -28,8 +28,6 @@
     <string name="disclaimer_title">免責事項</string>
     <string name="donation">寄付</string>
     <string name="donation_name">このアプリを楽しんで寄付したい場合は、こちらで行うことができます。ご注意ください。これは完全に任意です。ご支援ありがとうございます！</string>
-    <string name="feedback">よろしければ、アプリを改善するための簡単なアンケートにご記入ください。</string>
-    <string name="feedback_title">フィードバック</string>
     <string name="generic_content_description">これは一般的な内容説明です。</string>
     <string name="github">Github</string>
     <string name="github_summary">このアプリの Github リポジトリを表示するにはタップします。</string>
@@ -52,13 +50,8 @@
     <string name="privacy_policy">NextDNSマネージャープライバシーポリシー</string>
     <string name="private_dns">プライベート DNS</string>
     <string name="refresh_title">リフレッシュ</string>
-    <string name="redact">Redact</string>
-    <string name="redact_summary">Redactをチェック - 共有前に写真や動画から非表示のEXIFメタデータを削除できます。</string>
     <string name="settings">設定</string>
     <string name="settings_activity_title">設定</string>
-    <string name="tally_issues">GitHubアカウントをお持ちでない場合は、ここから問題を報告できます。</string>
-    <string name="translate">翻訳</string>
-    <string name="translate_summary">間違った翻訳が表示された場合は、こちらで修正してください。</string>
     <string name="unlock_description">設定にアクセスし、変更するには認証してください。</string>
     <string name="unlock_title">解除</string>
     <string name="user_agreement">ユーザー契約</string>
